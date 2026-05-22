@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaug Trip 🌊</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0f;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .card {
+    background: linear-gradient(145deg, #111118, #0e0e1a);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 28px;
+    max-width: 420px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a6b5c, #0f4a3a, #1a3a6b);
+    padding: 36px 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,200,100,0.08);
+  }
+
+  .bday-badge {
+    display: inline-block;
+    background: rgba(255,200,80,0.15);
+    border: 1px solid rgba(255,200,80,0.3);
+    color: #ffc850;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 300;
+  }
+
+  .body {
+    padding: 24px 28px 32px;
+  }
+
+  .day-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #4ecda4;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, #4ecda4, #4e8cda, transparent);
+  }
+
+  .item {
+    position: relative;
+    margin-bottom: 22px;
+    animation: slideIn 0.6s ease both;
+  }
+
+  .item:nth-child(1) { animation-delay: 0.1s; }
+  .item:nth-child(2) { animation-delay: 0.2s; }
+  .item:nth-child(3) { animation-delay: 0.3s; }
+  .item:nth-child(4) { animation-delay: 0.4s; }
+  .item:nth-child(5) { animation-delay: 0.5s; }
+  .item:nth-child(6) { animation-delay: 0.6s; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .dot {
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ecda4;
+    border: 2px solid #0e0e1a;
+  }
+
+  .dot.gold { background: #ffc850; }
+  .dot.blue { background: #4e8cda; }
+
+  .time {
+    font-size: 11px;
+    color: #4ecda4;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+
+  .time.gold { color: #ffc850; }
+  .time.blue { color: #4e8cda; }
+
+  .event {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.88);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .emoji { font-size: 16px; margin-right: 4px; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 24px 0;
+  }
+
+  .dress-code {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .dress-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 10px;
+  }
+
+  .dress-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .dress-pill {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .dress-pill .icon { font-size: 18px; display: block; margin-bottom: 4px; }
+  .dress-pill .who { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
+  .dress-pill .what { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  .note {
+    background: rgba(78, 205, 164, 0.08);
+    border: 1px solid rgba(78, 205, 164, 0.15);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .note strong {
+    color: #4ecda4;
+    font-weight: 500;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 0 28px 28px;
+    font-size: 22px;
+    letter-spacing: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="bday-badge">🎂 Yanshi's Birthday Weekend</div>
+    <div class="title">Alibaug<br><em>Getaway</em></div>
+    <div class="subtitle">Villa • Sunset • Night Out • Vibes</div>
+  </div>
+
+  <div class="body">
+
+    <div class="day-label">📅 Sunday</div>
+
+    <div class="timeline">
+      <div class="item">
+        <div class="dot"></div>
+        <div class="time">2:00 PM</div>
+        <div class="event"><span class="emoji">🏡</span>Check in at the Villa — drop your bags & soak it all in</div>
+      </div>
+      <div class="item">
+        <div class="dot"></div>
+        <div class="time">2:30 – 5:00 PM</div>
+        <div class="event"><span class="emoji">😎</span>Chill time — pool, good music, good company</div>
+      </div>
+      <div class="item">
+        <div class="dot blue"></div>
+        <div class="time blue">Evening</div>
+        <div class="event"><span class="emoji">🌅</span>Head out for sunset — golden hour pics are mandatory, no excuses</div>
+      </div>
+      <div class="item">
+        <div class="dot"></div>
+        <div class="time">Night</div>
+        <div class="event"><span class="emoji">🍽️</span>Back to the villa — dinner, drinks & good vibes</div>
+      </div>
+      <div class="item">
+        <div class="dot gold"></div>
+        <div class="time gold">Late Night 🎉</div>
+        <div class="event"><span class="emoji">🥂</span>Night out — it's Yanshi's bday, we go ALL out!</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="day-label">📅 Monday</div>
+
+    <div class="timeline">
+      <div class="item">
+        <div class="dot"></div>
+        <div class="time">11:00 AM</div>
+        <div class="event"><span class="emoji">🧳</span>Check out from the villa</div>
+      </div>
+      <div class="item">
+        <div class="dot"></div>
+        <div class="time">Afternoon</div>
+        <div class="event"><span class="emoji">☕</span>Café hopping & roaming around Alibaug — explore, eat, repeat</div>
+      </div>
+      <div class="item">
+        <div class="dot blue"></div>
+        <div class="time blue">6:00 PM</div>
+        <div class="event"><span class="emoji">⛴️</span>Ferry back to Mumbai — memories packed, no regrets</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="dress-code">
+      <div class="dress-label">Dress Code</div>
+      <div class="dress-row">
+        <div class="dress-pill">
+          <span class="icon">👗</span>
+          <div class="who">Girls</div>
+          <div class="what">Short dress or skirt</div>
+        </div>
+        <div class="dress-pill">
+          <span class="icon">👔</span>
+          <div class="who">Boys</div>
+          <div class="what">Decent clothing</div>
+        </div>
+        <div class="dress-pill">
+          <span class="icon">🩱</span>
+          <div class="who">Everyone</div>
+          <div class="what">Swimming costume!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Reminder:</strong> Don't forget your swimming costume — pool time is happening whether you're ready or not 🌊 Ferry link will be shared separately!
+    </div>
+
+  </div>
+
+  <div class="footer">🌊 🌅 🎉 🥂 🌊</div>
+</div>
+</body>
+</html>
